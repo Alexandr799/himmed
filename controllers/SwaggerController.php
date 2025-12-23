@@ -25,7 +25,7 @@ class SwaggerController extends Controller
             ],
             'servers' => [
                 [
-                    'url' => 'http://localhost:8080',
+                    'url' => $_ENV['APP_URL'],
                     'description' => 'Локальный сервер',
                 ],
             ],
