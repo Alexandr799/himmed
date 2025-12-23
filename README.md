@@ -1,233 +1,360 @@
-<p align="center">
-    <a href="https://github.com/yiisoft" target="_blank">
-        <img src="https://avatars0.githubusercontent.com/u/993323" height="100px">
-    </a>
-    <h1 align="center">Yii 2 Basic Project Template</h1>
-    <br>
-</p>
+# Todo List API
 
-Yii 2 Basic Project Template is a skeleton [Yii 2](https://www.yiiframework.com/) application best for
-rapidly creating small projects.
+RESTful API для управления списком задач на базе Yii2 Framework.
 
-The template contains the basic features including user login/logout and a contact page.
-It includes all commonly used configurations that would allow you to focus on adding new
-features to your application.
+## Описание
 
-[![Latest Stable Version](https://img.shields.io/packagist/v/yiisoft/yii2-app-basic.svg)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![Total Downloads](https://img.shields.io/packagist/dt/yiisoft/yii2-app-basic.svg)](https://packagist.org/packages/yiisoft/yii2-app-basic)
-[![build](https://github.com/yiisoft/yii2-app-basic/workflows/build/badge.svg)](https://github.com/yiisoft/yii2-app-basic/actions?query=workflow%3Abuild)
+Проект представляет собой RESTful API для управления задачами (to-do list) с возможностью:
+- Создания новых задач
+- Получения списка всех задач
+- Получения информации о конкретной задаче
+- Обновления задачи
+- Обновления статуса задачи
+- Удаления задачи
 
-DIRECTORY STRUCTURE
--------------------
+API документировано через Swagger UI с возможностью тестирования прямо в браузере.
 
-      assets/             contains assets definition
-      commands/           contains console commands (controllers)
-      config/             contains application configurations
-      controllers/        contains Web controller classes
-      mail/               contains view files for e-mails
-      models/             contains model classes
-      runtime/            contains files generated during runtime
-      tests/              contains various tests for the basic application
-      vendor/             contains dependent 3rd-party packages
-      views/              contains view files for the Web application
-      web/                contains the entry script and Web resources
+## Технологии
 
+- **PHP 8.2** с FPM
+- **Yii2 Framework**
+- **MySQL 8.0**
+- **Nginx**
+- **Docker & Docker Compose**
+- **Swagger UI** для документации API
 
+## Требования
 
-REQUIREMENTS
-------------
+- Docker >= 17.04
+- Docker Compose
+- Git
 
-The minimum requirement by this project template that your Web server supports PHP 7.4.
+## Быстрый старт
 
+### 1. Клонирование репозитория
 
-INSTALLATION
-------------
-
-### Install via Composer
-
-If you do not have [Composer](https://getcomposer.org/), you may install it by following the instructions
-at [getcomposer.org](https://getcomposer.org/doc/00-intro.md#installation-nix).
-
-You can then install this project template using the following command:
-
-~~~
-composer create-project --prefer-dist yiisoft/yii2-app-basic basic
-~~~
-
-Now you should be able to access the application through the following URL, assuming `basic` is the directory
-directly under the Web root.
-
-~~~
-http://localhost/basic/web/
-~~~
-
-### Install from an Archive File
-
-Extract the archive file downloaded from [yiiframework.com](https://www.yiiframework.com/download/) to
-a directory named `basic` that is directly under the Web root.
-
-Set cookie validation key in `config/web.php` file to some random secret string:
-
-```php
-'request' => [
-    // !!! insert a secret key in the following (if it is empty) - this is required by cookie validation
-    'cookieValidationKey' => '<secret random string goes here>',
-],
+```bash
+git clone <repository-url>
+cd task_him
 ```
 
-You can then access the application through the following URL:
+### 2. Настройка переменных окружения
 
-~~~
-http://localhost/basic/web/
-~~~
+Создайте файл `.env` в корне проекта:
 
+```bash
+# User ID и Group ID для синхронизации с хостом (получить: id -u и id -g)
+USER_ID=1000
+GROUP_ID=1000
 
-### Install with Docker
+# Префикс для имен контейнеров и сетей
+PROJECT_PREFIX=project
 
-Update your vendor packages
+# MySQL настройки
+MYSQL_ROOT_PASSWORD=rootpassword
+MYSQL_DATABASE=projectdb
+MYSQL_USER=projectuser
+MYSQL_PASSWORD=projectpassword
 
-    docker-compose run --rm php composer update --prefer-dist
-    
-Run the installation triggers (creating cookie validation code)
-
-    docker-compose run --rm php composer install    
-    
-Start the container
-
-    docker-compose up -d
-    
-You can then access the application through the following URL:
-
-    http://127.0.0.1:8000
-
-**NOTES:** 
-- Minimum required Docker engine version `17.04` for development (see [Performance tuning for volume mounts](https://docs.docker.com/docker-for-mac/osxfs-caching/))
-- The default configuration uses a host-volume in your home directory `.docker-composer` for composer caches
-
-
-CONFIGURATION
--------------
-
-### Database
-
-Edit the file `config/db.php` with real data, for example:
-
-```php
-return [
-    'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=localhost;dbname=yii2basic',
-    'username' => 'root',
-    'password' => '1234',
-    'charset' => 'utf8',
-];
+# Настройки базы данных для приложения
+DB_HOST=mysql
+DB_NAME=projectdb
+DB_USER=projectuser
+DB_PASSWORD=projectpassword
 ```
 
-**NOTES:**
-- Yii won't create the database for you, this has to be done manually before you can access it.
-- Check and edit the other files in the `config/` directory to customize your application as required.
-- Refer to the README in the `tests` directory for information specific to basic application tests.
+**Важно:** Убедитесь, что `USER_ID` и `GROUP_ID` соответствуют вашему пользователю на хосте для корректной работы с файлами.
 
+### 3. Сборка и запуск контейнеров
 
-TESTING
--------
+```bash
+# Сборка образов
+docker-compose build
 
-Tests are located in `tests` directory. They are developed with [Codeception PHP Testing Framework](https://codeception.com/).
-By default, there are 3 test suites:
-
-- `unit`
-- `functional`
-- `acceptance`
-
-Tests can be executed by running
-
-```
-vendor/bin/codecept run
+# Запуск контейнеров
+docker-compose up -d
 ```
 
-The command above will execute unit and functional tests. Unit tests are testing the system components, while functional
-tests are for testing user interaction. Acceptance tests are disabled by default as they require additional setup since
-they perform testing in real browser. 
+### 4. Установка зависимостей
 
+```bash
+# Установка Composer зависимостей
+docker-compose exec php composer install
+```
 
-### Running  acceptance tests
+### 5. Применение миграций
 
-To execute acceptance tests do the following:  
+```bash
+# Применение миграций базы данных
+docker-compose exec php php yii migrate --interactive=0
+```
 
-1. Rename `tests/acceptance.suite.yml.example` to `tests/acceptance.suite.yml` to enable suite configuration
+### 6. Проверка работы
 
-2. Replace `codeception/base` package in `composer.json` with `codeception/codeception` to install full-featured
-   version of Codeception
+Откройте в браузере:
+- **Swagger UI (документация API)**: http://localhost:8080
+- **API**: http://localhost:8080/api/tasks
 
-3. Update dependencies with Composer 
+## Структура проекта
 
-    ```
-    composer update  
-    ```
+```
+task_him/
+├── config/              # Конфигурационные файлы
+│   ├── db.php          # Настройки базы данных
+│   └── web.php         # Конфигурация веб-приложения
+├── controllers/        # Контроллеры
+│   ├── TaskController.php    # REST контроллер для задач
+│   └── SwaggerController.php # Контроллер для Swagger UI
+├── models/             # Модели
+│   └── Task.php        # Модель задачи
+├── migrations/         # Миграции базы данных
+├── views/              # Представления
+│   └── swagger/        # Swagger UI
+├── docker/             # Docker конфигурации
+│   ├── nginx/         # Конфигурация Nginx
+│   └── php/           # Конфигурация PHP
+├── docker-compose.yml  # Docker Compose конфигурация
+├── Dockerfile          # Образ PHP
+└── .env               # Переменные окружения
+```
 
-4. Download [Selenium Server](https://www.seleniumhq.org/download/) and launch it:
+## API Endpoints
 
-    ```
-    java -jar ~/selenium-server-standalone-x.xx.x.jar
-    ```
+### Получить список всех задач
+```http
+GET /api/tasks
+```
 
-    In case of using Selenium Server 3.0 with Firefox browser since v48 or Google Chrome since v53 you must download [GeckoDriver](https://github.com/mozilla/geckodriver/releases) or [ChromeDriver](https://sites.google.com/a/chromium.org/chromedriver/downloads) and launch Selenium with it:
+### Получить информацию о задаче
+```http
+GET /api/tasks/{id}
+```
 
-    ```
-    # for Firefox
-    java -jar -Dwebdriver.gecko.driver=~/geckodriver ~/selenium-server-standalone-3.xx.x.jar
-    
-    # for Google Chrome
-    java -jar -Dwebdriver.chrome.driver=~/chromedriver ~/selenium-server-standalone-3.xx.x.jar
-    ``` 
-    
-    As an alternative way you can use already configured Docker container with older versions of Selenium and Firefox:
-    
-    ```
-    docker run --net=host selenium/standalone-firefox:2.53.0
-    ```
+### Создать новую задачу
+```http
+POST /api/tasks
+Content-Type: application/json
 
-5. (Optional) Create `yii2basic_test` database and update it by applying migrations if you have them.
+{
+  "title": "Новая задача",
+  "description": "Описание задачи",
+  "status": "pending"
+}
+```
 
+### Обновить задачу
+```http
+PUT /api/tasks/{id}
+Content-Type: application/json
+
+{
+  "title": "Обновленная задача",
+  "description": "Новое описание",
+  "status": "in_progress"
+}
+```
+
+### Обновить статус задачи
+```http
+PATCH /api/tasks/{id}/status
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+```
+
+### Удалить задачу
+```http
+DELETE /api/tasks/{id}
+```
+
+## Статусы задач
+
+- `pending` - В ожидании
+- `in_progress` - В процессе
+- `completed` - Завершено
+
+## Примеры использования
+
+### Создание задачи через curl
+
+```bash
+curl -X POST http://localhost:8080/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Изучить Yii2",
+    "description": "Изучить основы фреймворка Yii2",
+    "status": "pending"
+  }'
+```
+
+### Получение всех задач
+
+```bash
+curl http://localhost:8080/api/tasks
+```
+
+### Обновление статуса
+
+```bash
+curl -X PATCH http://localhost:8080/api/tasks/1/status \
+  -H "Content-Type: application/json" \
+  -d '{"status": "completed"}'
+```
+
+## Полезные команды
+
+### Работа с контейнерами
+
+```bash
+# Просмотр логов
+docker-compose logs -f
+
+# Остановка контейнеров
+docker-compose down
+
+# Перезапуск контейнеров
+docker-compose restart
+
+# Просмотр статуса контейнеров
+docker-compose ps
+```
+
+### Работа с базой данных
+
+```bash
+# Подключение к MySQL
+docker-compose exec mysql mysql -u projectuser -pprojectpassword projectdb
+
+# Откат последней миграции
+docker-compose exec php php yii migrate/down
+
+# Просмотр истории миграций
+docker-compose exec php php yii migrate/history
+```
+
+### Работа с Composer
+
+```bash
+# Установка пакета
+docker-compose exec php composer require package/name
+
+# Обновление зависимостей
+docker-compose exec php composer update
+
+# Просмотр установленных пакетов
+docker-compose exec php composer show
+```
+
+### Выполнение команд в PHP контейнере
+
+```bash
+# Вход в контейнер
+docker-compose exec php bash
+
+# Выполнение PHP команды
+docker-compose exec php php yii <command>
+```
+
+## Настройка
+
+### Изменение портов
+
+По умолчанию:
+- **Nginx**: 8080
+- **MySQL**: 3306
+
+Для изменения портов отредактируйте `docker-compose.yml`:
+
+```yaml
+nginx:
+  ports:
+    - "8080:80"  # Измените 8080 на нужный порт
+
+mysql:
+  ports:
+    - "3306:3306"  # Измените 3306 на нужный порт
+```
+
+### Изменение префикса проекта
+
+В файле `.env` измените:
+```
+PROJECT_PREFIX=myproject
+```
+
+Это изменит имена контейнеров и сетей.
+
+## Решение проблем
+
+### Проблемы с правами доступа
+
+Если возникают проблемы с созданием/редактированием файлов:
+
+1. Проверьте `USER_ID` и `GROUP_ID` в `.env`:
+   ```bash
+   id -u  # USER_ID
+   id -g  # GROUP_ID
    ```
-   tests/bin/yii migrate
+
+2. Пересоберите контейнеры:
+   ```bash
+   docker-compose down
+   docker-compose build --no-cache
+   docker-compose up -d
    ```
 
-   The database configuration can be found at `config/test_db.php`.
+### Проблемы с подключением к базе данных
 
-
-6. Start web server:
-
-    ```
-    tests/bin/yii serve
-    ```
-
-7. Now you can run all available tests
-
-   ```
-   # run all available tests
-   vendor/bin/codecept run
-
-   # run acceptance tests
-   vendor/bin/codecept run acceptance
-
-   # run only unit and functional tests
-   vendor/bin/codecept run unit,functional
+1. Убедитесь, что контейнер MySQL запущен:
+   ```bash
+   docker-compose ps
    ```
 
-### Code coverage support
+2. Проверьте переменные окружения в `.env`:
+   - `DB_HOST=mysql`
+   - `DB_NAME`, `DB_USER`, `DB_PASSWORD` должны совпадать с настройками MySQL
 
-By default, code coverage is disabled in `codeception.yml` configuration file, you should uncomment needed rows to be able
-to collect code coverage. You can run your tests and collect coverage with the following command:
+3. Проверьте логи MySQL:
+   ```bash
+   docker-compose logs mysql
+   ```
 
-```
-#collect coverage for all tests
-vendor/bin/codecept run --coverage --coverage-html --coverage-xml
+### Очистка данных
 
-#collect coverage only for unit tests
-vendor/bin/codecept run unit --coverage --coverage-html --coverage-xml
+Для полной очистки (включая базу данных):
 
-#collect coverage for unit and functional tests
-vendor/bin/codecept run functional,unit --coverage --coverage-html --coverage-xml
+```bash
+docker-compose down -v
 ```
 
-You can see code coverage output under the `tests/_output` directory.
+**Внимание:** Это удалит все данные из базы данных!
+
+## Разработка
+
+### Структура базы данных
+
+Таблица `tasks`:
+- `id` - ID задачи (primary key)
+- `title` - Название задачи (required)
+- `description` - Описание задачи (optional)
+- `status` - Статус задачи (pending, in_progress, completed)
+- `created_at` - Дата создания (timestamp)
+- `updated_at` - Дата обновления (timestamp)
+
+### Создание новой миграции
+
+```bash
+docker-compose exec php php yii migrate/create create_new_table
+```
+
+### Отладка
+
+В режиме разработки доступны:
+- **Gii** (генератор кода): http://localhost:8080/gii
+- **Debug Toolbar**: автоматически отображается на страницах
+
+## Лицензия
+
+BSD-3-Clause
