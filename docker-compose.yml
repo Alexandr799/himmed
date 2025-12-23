@@ -16,6 +16,7 @@ services:
       - app_network
     depends_on:
       - mysql
+      - memcached
 
   nginx:
     image: nginx:alpine
@@ -43,6 +44,14 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+    networks:
+      - app_network
+
+  memcached:
+    image: memcached:alpine
+    container_name: ${PROJECT_PREFIX:-project}_memcached
+    ports:
+      - "11211:11211"
     networks:
       - app_network
 

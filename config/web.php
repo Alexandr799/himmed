@@ -27,9 +27,9 @@ $config = [
             'enableAutoLogin' => true,
         ],
         'errorHandler' => [
-            'errorAction' => 'swagger/index',
+            'errorAction' => 'site/error',
         ],
-        'defaultRoute' => 'swagger/index',
+        'defaultRoute' => 'site/index',
         'mailer' => [
             'class' => \yii\symfonymailer\Mailer::class,
             'viewPath' => '@app/mail',
@@ -50,6 +50,7 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
+                '' => 'site/index',
                 'swagger' => 'swagger/index',
                 'swagger/json' => 'swagger/json',
                 ['class' => 'yii\rest\UrlRule', 'controller' => 'task', 'prefix' => 'api', 'extraPatterns' => [

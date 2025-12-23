@@ -351,10 +351,4 @@ docker-compose exec php php yii migrate/create create_new_table
 
 ### Отладка
 
-В режиме разработки доступны:
-- **Gii** (генератор кода): http://localhost:8080/gii
-- **Debug Toolbar**: автоматически отображается на страницах
-
-## Лицензия
-
-BSD-3-Clause
+Swagger UI доступен по адресу: http://localhost:8080
