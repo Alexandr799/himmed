@@ -2,9 +2,9 @@
 
 return [
     'class' => 'yii\db\Connection',
-    'dsn' => 'mysql:host=mysql;dbname=yii2_testdb',
-    'username' => 'yii2_testuser',
-    'password' => 'yii2_testpassword',
+    'dsn' => 'mysql:host=' . ($_ENV['DB_HOST'] ?? 'mysql') . ';dbname=' . ($_ENV['DB_NAME'] ?? 'db'),
+    'username' => $_ENV['DB_USER'] ?? 'user',
+    'password' => $_ENV['DB_PASSWORD'] ?? 'password',
     'charset' => 'utf8',
 
     // Schema cache options (for production environment)
