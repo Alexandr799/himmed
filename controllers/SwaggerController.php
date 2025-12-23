@@ -125,60 +125,6 @@ class SwaggerController extends Controller
                             ],
                         ],
                     ],
-                    'put' => [
-                        'tags' => ['Tasks'],
-                        'summary' => 'Обновить задачу',
-                        'parameters' => [
-                            [
-                                'name' => 'id',
-                                'in' => 'path',
-                                'required' => true,
-                                'schema' => ['type' => 'integer'],
-                                'description' => 'ID задачи',
-                            ],
-                        ],
-                        'requestBody' => [
-                            'required' => true,
-                            'content' => [
-                                'application/json' => [
-                                    'schema' => [
-                                        'type' => 'object',
-                                        'properties' => [
-                                            'title' => [
-                                                'type' => 'string',
-                                                'example' => 'Обновленная задача',
-                                            ],
-                                            'description' => [
-                                                'type' => 'string',
-                                                'example' => 'Обновленное описание',
-                                            ],
-                                            'status' => [
-                                                'type' => 'string',
-                                                'enum' => ['pending', 'in_progress', 'completed'],
-                                                'example' => 'in_progress',
-                                            ],
-                                        ],
-                                    ],
-                                ],
-                            ],
-                        ],
-                        'responses' => [
-                            '200' => [
-                                'description' => 'Задача обновлена',
-                                'content' => [
-                                    'application/json' => [
-                                        'schema' => ['$ref' => '#/components/schemas/Task'],
-                                    ],
-                                ],
-                            ],
-                            '404' => [
-                                'description' => 'Задача не найдена',
-                            ],
-                            '422' => [
-                                'description' => 'Ошибка валидации',
-                            ],
-                        ],
-                    ],
                     'delete' => [
                         'tags' => ['Tasks'],
                         'summary' => 'Удалить задачу',

@@ -142,18 +142,6 @@ Content-Type: application/json
 }
 ```
 
-### Обновить задачу
-```http
-PUT /api/tasks/{id}
-Content-Type: application/json
-
-{
-  "title": "Обновленная задача",
-  "description": "Новое описание",
-  "status": "in_progress"
-}
-```
-
 ### Обновить статус задачи
 ```http
 PATCH /api/tasks/{id}/status

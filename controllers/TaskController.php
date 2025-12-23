@@ -35,6 +35,16 @@ class TaskController extends ActiveController
             'application/json' => Response::FORMAT_JSON,
         ];
         
+        // Отключаем PUT метод (update)
+        $behaviors['verbFilter']['actions'] = [
+            'index' => ['GET', 'HEAD'],
+            'view' => ['GET', 'HEAD'],
+            'create' => ['POST'],
+            'update' => [], // Отключаем PUT метод
+            'update-status' => ['PATCH'],
+            'delete' => ['DELETE'],
+        ];
+        
         return $behaviors;
     }
 
@@ -73,25 +83,17 @@ class TaskController extends ActiveController
     }
 
     /**
-     * Обновление задачи с очисткой кэша
-     */
-    public function actionUpdate($id)
-    {
-        $result = parent::actionUpdate($id);
-        
-        // Очищаем кэш списка задач
-        $this->clearTasksCache();
-        
-        return $result;
-    }
-
-    /**
      * Обновление статуса задачи с очисткой кэша
      * PATCH /api/tasks/{id}/status
      */
     public function actionUpdateStatus($id)
     {
-        $model = $this->findModel($id);
+        $model = $this->modelClass::findOne($id);
+        
+        if (!$model) {
+            throw new \yii\web\NotFoundHttpException("Задача не найдена.");
+        }
+        
         $model->load(Yii::$app->request->getBodyParams(), '');
         
         if ($model->save()) {
