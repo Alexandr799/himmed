@@ -15,6 +15,12 @@ if [ -f .env ]; then
     # Обновляем существующие значения
     sed -i.bak "s/^USER_ID=.*/USER_ID=$USER_ID/" .env
     sed -i.bak "s/^GROUP_ID=.*/GROUP_ID=$GROUP_ID/" .env
+    # Добавляем PROJECT_PREFIX если его нет
+    if ! grep -q "^PROJECT_PREFIX=" .env; then
+        echo "" >> .env
+        echo "# Префикс для имен контейнеров и сетей" >> .env
+        echo "PROJECT_PREFIX=project" >> .env
+    fi
     rm -f .env.bak
 else
     # Создаем новый .env файл
@@ -22,6 +28,9 @@ else
 # User ID и Group ID для синхронизации с хостом
 USER_ID=$USER_ID
 GROUP_ID=$GROUP_ID
+
+# Префикс для имен контейнеров и сетей
+PROJECT_PREFIX=project
 
 # MySQL настройки
 MYSQL_ROOT_PASSWORD=rootpassword
