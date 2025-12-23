@@ -2,7 +2,7 @@
 
 namespace app\controllers;
 
-use app\models\Task;
+
 use Yii;
 use yii\rest\ActiveController;
 use yii\web\Response;
